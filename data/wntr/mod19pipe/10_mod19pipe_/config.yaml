@@ -1,0 +1,53 @@
+experiment_name: 10_mod19pipe_
+fixed_params:
+  network: mod19pipe.inp
+  options:
+    time:
+      duration: 0
+number_of_runs: 10
+result_processor:
+  filter:
+    filter_large_headlosses:
+      max_value: 20
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head
+sampled_params:
+  link:
+    diameter:
+      keys: all
+      sampler:
+        args:
+        - 1
+        - 1
+        type: UniformScaler
+  node:
+    base_demand:
+      keys: all
+      sampler:
+        args:
+        - 1
+        - 1
+        type: UniformScaler

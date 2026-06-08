@@ -1,0 +1,48 @@
+experiment_name: 10_marchirural_
+fixed_params:
+  network: MarchiRural.inp
+  options:
+    hydraulic:
+      demand_model: PDD
+    time:
+      duration: 0
+number_of_runs: 10
+result_processor:
+  filter:
+    filter_large_headlosses:
+      max_value: 15
+    filter_parallel_edges: null
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head
+sampled_params:
+  link:
+    roughness:
+      keys: all
+      sampler:
+        args:
+        - 60
+        - 160
+        type: UniformSampler

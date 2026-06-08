@@ -1,0 +1,38 @@
+experiment_name: 3_net-3_testing
+fixed_params:
+  network: net-3.inp
+  options:
+    hydraulic:
+      demand_model: PDD
+    time:
+      duration: 0
+name_suffix: testing
+number_of_runs: 3
+post_transforms:
+- node_names_to_ids
+result_processor:
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head

@@ -1,0 +1,49 @@
+experiment_name: 1000_l-town_monte_carlo
+fixed_params:
+  network: l-town.inp
+  options:
+    hydraulic:
+      demand_model: DDA
+    time:
+      duration: 0
+name_suffix: monte_carlo
+number_of_runs: 1000
+result_processor:
+  filter:
+    filter_large_headlosses:
+      max_value: 20
+    filter_parallel_edges: null
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head
+sampled_params:
+  node:
+    base_demand:
+      keys: all
+      sampler:
+        args:
+        - 0.0
+        - 0.001
+        type: NormalSampler

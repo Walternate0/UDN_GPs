@@ -1,0 +1,80 @@
+experiment_name: 10_bak_
+fixed_params:
+  network: BAK_mod.inp
+  options:
+    hydraulic:
+      demand_model: PDD
+    time:
+      duration: 0
+number_of_runs: 10
+result_processor:
+  filter:
+    filter_large_headlosses:
+      max_value: 15
+    filter_parallel_edges: null
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  positional_encoding:
+  - CurrentFlowBetweennessCentrality
+  - HydraulicCosts
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head
+sampled_params:
+  link:
+    diameter:
+      keys: all
+      sampler:
+        args:
+        - 1
+        - 1.2
+        type: UniformScaler
+    length:
+      keys: all
+      sampler:
+        args:
+        - 1.2
+        - 0.8
+        type: UniformScaler
+    roughness:
+      keys: all
+      sampler:
+        args:
+        - 0.8
+        - 1.2
+        type: UniformScaler
+  node:
+    base_demand:
+      keys: all
+      sampler:
+        args:
+        - 0.02
+        - 0.001
+        type: UniformSampler
+    base_head:
+      keys: all
+      sampler:
+        args:
+        - 1.2
+        - 0.8
+        type: UniformScaler

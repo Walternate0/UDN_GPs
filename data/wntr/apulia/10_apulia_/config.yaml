@@ -1,0 +1,42 @@
+experiment_name: 3_apulia_testing
+fixed_params:
+  network: apulia.inp
+  options:
+    hydraulic:
+      demand_model: PDD
+    time:
+      duration: 100
+name_suffix: testing
+number_of_runs: 3
+result_processor:
+  filter:
+    filter_large_headlosses:
+      max_value: 20
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      signals:
+      - flowrate
+      - roughness
+      - length
+      - diameter
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  positional_encoding:
+  - CurrentFlowBetweennessCentrality
+  - HydraulicCosts
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head

@@ -1,0 +1,36 @@
+experiment_name: 1_asnet2_testing_first_timestamp
+fixed_params:
+  network: ASnet2_original.inp
+  options:
+    hydraulic:
+      demand_model: PDD
+    time:
+      duration: 0
+name_suffix: testing_first_timestamp
+number_of_runs: 1
+result_processor:
+  input_variables:
+    link:
+      properties:
+      - initial_status
+      - link_type
+      - start_node_name
+      - end_node_name
+      - roughness
+      - length
+      - diameter
+      signals:
+      - flowrate
+    node:
+      properties:
+      - node_type
+      - elevation
+      signals:
+      - demand
+      - head
+  post_transforms:
+  - node_names_to_ids
+  target_variables:
+    node:
+      signals:
+      - head

@@ -1,0 +1,31 @@
+source_inp: C:\Users\spyridp\Desktop\gp_UDN\data\swmm\ex2\M3.inp
+source_out: C:\Users\spyridp\Desktop\gp_UDN\data\swmm\ex2\M3.out
+num_nodes: 238
+num_edges: 237
+node_sections:
+- JUNCTIONS
+- STORAGE
+- OUTFALLS
+- DIVIDERS
+edge_sections:
+- CONDUITS
+- PUMPS
+- ORIFICES
+- WEIRS
+- OUTLETS
+skip_features:
+- Closed
+- Open
+- Pipe
+- Pump
+- elevation
+notes:
+  A_csv: pairs of integer node indices defining directed edges
+  node_index_mapping.csv: pairs of integers, connecting index number to original node
+    name
+  node_properties_csv: static per-node attributes derived from SWMM node sections
+  edge_properties_csv: static per-link attributes derived from SWMM link sections
+  node_signals_csv: time-varying node results from .out if present
+  edge_signals_csv: time-varying link results from .out if present
+  node_labels_csv: currently duplicated from node_signals/useless; CHANGE THIS IF
+    NEEDED
